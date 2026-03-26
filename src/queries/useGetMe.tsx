@@ -23,9 +23,11 @@ const useGetMe = () => {
       });
     }
     if (query.isError) {
-      navigate({ to: "/login" });
-      localStorage.removeItem(STRINGS.accessToken);
-      localStorage.removeItem(STRINGS.refreshToken);
+      setTimeout(() => {
+        navigate({ to: "/login" });
+        localStorage.removeItem(STRINGS.accessToken);
+        localStorage.removeItem(STRINGS.refreshToken);
+      }, 2000);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query.data, query.isLoading, query.isError]);

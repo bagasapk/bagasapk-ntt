@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# NTT Mini App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live Demo: https://bagasapk-ntt.vercel.app/
 
-Currently, two official plugins are available:
+A modern, responsive mini application built with a robust React ecosystem. This project provides a streamlined user interface and state management for managing products and dashboards.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
 
-## React Compiler
+This project leverages the following modern web technologies:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: [React 19](https://react.dev/) with [TypeScript](https://www.typescriptlang.org/) for robust and type-safe UI components.
+- **Build Tool**: [Vite](https://vitejs.dev/) for extremely fast development Server and optimized production builds.
+- **Routing**: [TanStack Router](https://tanstack.com/router) for type-safe routing.
+- **State Management & Data Fetching**:
+  - [TanStack React Query](https://tanstack.com/query) for declarative data fetching, caching, and synchronization.
+  - [Zustand](https://zustand-demo.pmnd.rs/) for simple and scalable global state management.
+- **Styling & UI**:
+  - [Tailwind CSS v4](https://tailwindcss.com/) for rapid UI development using utility classes.
+  - [shadcn/ui](https://ui.shadcn.com/) based components leveraging Radix UI primitives.
+  - [Lucide React](https://lucide.dev/) for beautiful, consistent iconography.
+- **Forms**: [React Hook Form](https://react-hook-form.com/) for performant and flexible form validations.
+- **Network**: [Axios](https://axios-http.com/) for making HTTP requests.
+- **Other Utilities**: Sonner for toasts, next-themes for dark/light mode switching.
 
-## Expanding the ESLint configuration
+## 🛠️ Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+To run this project locally:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🌐 Deployment
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This project is configured to be seamlessly deployed on **Vercel**.

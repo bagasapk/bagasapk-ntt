@@ -22,7 +22,12 @@ function RouteComponent() {
     );
   if (isError)
     return (
-      <div className="flex items-center justify-center h-screen">Error</div>
+      <div className="flex gap-4 items-center justify-center h-screen">
+        <p className="text-sm">
+          Error while fetching user data, will redirect to login page
+        </p>
+        <Loader2 className="animate-spin" />
+      </div>
     );
 
   return <Dashboard />;
